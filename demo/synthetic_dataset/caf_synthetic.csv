@@ -1,0 +1,3 @@
+subscriber_name,father_or_spouse_name,dob,address,id_type,id_number,mobile_number,sim_number,iccid,imei_at_activation,activation_date,operator_name,circle_name
+Synthetic Person One,Synthetic Guardian One,1990-01-01,10 Test Street Sample Nagar Chennai,SYNTH_ID,SYNTH-DOC-0001,9000000001,899100000000000001,899100000000000001,350000000000001,2024-06-01,Synthetic Telecom A,Tamil Nadu
+Synthetic Person Two,Synthetic Guardian Two,1988-05-15,25 Demo Road Sample Town Madurai,SYNTH_ID,SYNTH-DOC-0002,9000000002,899100000000000002,899100000000000002,350000000000002,2023-11-12,Synthetic Telecom B,Tamil Nadu

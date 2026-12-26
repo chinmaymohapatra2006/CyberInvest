@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=75.0.0,<82.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberinvest-ai-backend"
+version = "0.1.0"
+description = "CyberInvest AI local cybercrime investigation assistant backend foundation"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.129.0,<0.130.0",
+    "uvicorn>=0.40.0,<0.42.0",
+    "pydantic>=2.12.0,<2.13.0",
+    "python-dotenv>=1.2.0,<2.0.0",
+    "SQLAlchemy>=2.0.46,<2.1.0",
+    "alembic>=1.18.0,<2.0.0",
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "argon2-cffi>=25.1.0,<26.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+    "xlrd>=2.0.2,<3.0.0",
+    "pypdf>=6.7.0,<7.0.0",
+    "defusedxml>=0.7.1,<1.0.0",
+    "pytesseract>=0.3.13,<0.4.0",
+    "Pillow>=12.1.0,<13.0.0",
+    "PyMuPDF>=1.27.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "httpx>=0.28.0,<0.29.0",
+    "ruff>=0.9.0,<1.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "app.api.v1.dependencies.require_permission",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S104", "S105", "S106", "S603", "S607"]
